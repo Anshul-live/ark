@@ -1,0 +1,37 @@
+{
+  "name": "Ark",
+  "slug": "ark",
+  "tagline": "A Git-style version control system, written from scratch in C++17",
+  "short": "Stages, commits and branches content-addressed objects: blob, tree and commit, hashed with SHA-256 and compressed with zlib.",
+  "description": "Ark is a small Git-like version control system written in C++17. It stores files as content-addressed objects (blob, tree and commit), hashed with SHA-256 through OpenSSL and compressed with zlib. A text index is the staging area, and branches and HEAD track history. I wrote it to learn how Git works, and it is small enough to read in an afternoon.",
+  "imageAlt": "The Ark repository on GitHub, with its C++ sources, tests and architecture docs",
+  "architecture": [
+    "Objects: blob, tree and commit, each addressed by its SHA-256 hash (OpenSSL EVP).",
+    "Storage: every object is one zlib-compressed file in a content-addressable store.",
+    "Index: a plain-text staging area that records the paths and hashes to commit.",
+    "Refs: branch files under refs/heads and HEAD, with history walked through parent commits.",
+    "Layers: core, storage, objects, repo and cli, with the CLI and the tests linked against one library."
+  ],
+  "highlights": [
+    "Twelve commands: init, add, commit, status, log, branch, switch, hash-object, cat-file, write-tree, commit-tree and update-ref.",
+    "Benchmarked against Git on 2,000 files (7.8 MB): Ark is faster on 8 of 13 steps, including add-all at 2.2x and commit at 3.0x.",
+    "An .arkignore file keeps paths out of tracking, with exact paths and directory prefixes.",
+    "167 test cases across unit, CLI and property tests, built with CMake and GoogleTest."
+  ],
+  "challenges": [
+    "Keeping hashes deterministic: tree and commit bodies use a fixed serialization, so the same content always gets the same hash.",
+    "Avoiding hidden state by moving setup out of constructors into explicit loaders.",
+    "Status and dirty-tree checks are 6-7x slower than Git on the benchmark, so the index scan is the next thing to fix.",
+    "Switching branches rebuilds the working tree from stored objects. Known issue: switch can overwrite uncommitted files, and it is still open."
+  ],
+  "metrics": [
+    { "value": "12", "label": "Commands" },
+    { "value": "3", "label": "Object types" },
+    { "value": "167", "label": "Test cases" },
+    { "value": "8/13", "label": "Benchmark steps faster than Git" }
+  ],
+  "tech": ["C++17", "OpenSSL", "zlib", "CMake", "GoogleTest"],
+  "links": {
+    "live": null
+  }
+}
